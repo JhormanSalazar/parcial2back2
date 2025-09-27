@@ -1,5 +1,7 @@
 package com.example.parcial2.domain.entities;
 import com.example.parcial2.helpers.TipoSala;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -27,5 +29,6 @@ public class Sala {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "cine_id", nullable = false)
+    @JsonBackReference(value = "cine-salas")
     private Cine cine;
 }

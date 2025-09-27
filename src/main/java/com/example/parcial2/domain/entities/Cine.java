@@ -1,5 +1,6 @@
 package com.example.parcial2.domain.entities;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -24,10 +25,11 @@ public class Cine {
     private String nombre;
     private String nit;
 
-    @JsonManagedReference
+    @JsonManagedReference(value = "cine-detalleCine")
     @OneToOne(mappedBy = "cine")
     private DetalleCine detalle;
 
     @OneToMany(mappedBy = "cine")
+    @JsonManagedReference("cine-salas")
     private List<Sala> salas;
 }

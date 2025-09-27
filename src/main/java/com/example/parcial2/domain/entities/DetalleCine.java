@@ -1,4 +1,5 @@
 package com.example.parcial2.domain.entities;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,5 +24,6 @@ public class DetalleCine {
 
     @OneToOne
     @JoinColumn(name = "cine_id", nullable = false, unique = true)
+    @JsonBackReference(value = "cine-detalleCine")
     private Cine cine;
 }
