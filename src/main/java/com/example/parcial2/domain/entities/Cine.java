@@ -1,0 +1,33 @@
+package com.example.parcial2.domain.entities;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.util.List;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name = "cines")
+public class Cine {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "cine_id")
+    private Long id;
+
+    private String nombre;
+    private String nit;
+
+    @JsonManagedReference
+    @OneToOne(mappedBy = "cine")
+    private DetalleCine detalle;
+
+    @OneToMany(mappedBy = "cine")
+    private List<Sala> salas;
+}

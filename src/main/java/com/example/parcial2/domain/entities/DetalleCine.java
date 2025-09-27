@@ -1,5 +1,14 @@
-package com.example.parcial2;
+package com.example.parcial2.domain.entities;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "detalles_cine")
 public class DetalleCine {
