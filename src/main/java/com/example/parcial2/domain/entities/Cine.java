@@ -22,7 +22,9 @@ public class Cine {
     @Column(name = "cine_id")
     private Long id;
 
+    @Column
     private String nombre;
+    @Column
     private String nit;
 
     @JsonManagedReference(value = "cine-detalleCine")

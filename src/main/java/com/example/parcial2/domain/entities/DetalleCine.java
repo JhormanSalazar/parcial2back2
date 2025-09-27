@@ -18,8 +18,11 @@ public class DetalleCine {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column
     private String direccion;
+    @Column
     private String ciudad;
+    @Column
     private String telefono;
 
     @OneToOne

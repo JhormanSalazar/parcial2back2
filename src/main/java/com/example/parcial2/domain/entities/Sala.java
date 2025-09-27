@@ -20,11 +20,15 @@ public class Sala {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column
     private String nombre;
+
+    @Column
     private Integer capacidad;
 
     // Usamos el helper enum de tipo de salas
     @Enumerated(EnumType.STRING)
+    @Column
     private TipoSala tipo; // 2D, 3D, IMAX...
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
